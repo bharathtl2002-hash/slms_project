@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Leave</title>
+	<style>
+		body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f1f9f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+div {
+    background-color: #ffffff;
+    width: 440px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #0f766e;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    margin-top: 14px;
+    color: #374151;
+}
+
+select,
+input[type="date"],
+textarea {
+    padding: 11px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #9ca3af;
+    outline: none;
+}
+
+select:focus,
+input[type="date"]:focus,
+textarea:focus {
+    border-color: #0f766e;
+}
+
+textarea {
+    resize: none;
+}
+
+button {
+    margin-top: 28px;
+    padding: 12px;
+    background-color: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #115e59;
+}
+
+	</style>
+</head>
+<body>
+<div>
+	<h2>Apply Leave</h2>
+	<form method="Post">
+		{% csrf_token %}
+		<label>Leave Type</label>
+		<select name="leave_type" required>
+			<option value="">Select</option>
+			<option>Casual leave</option>
+			<option>Sick Leave</option>
+			<option>Emergency Leave</option>
+			<option>Community Leave</option>
+		</select>
+		<label>Start Date</label>
+		<input type="date" name="start" required>
+		<label>End Date</label>
+		<input type="date" name="end" required>
+		<label>Reason</label>
+		<textarea name="reason" rows="3" required></textarea>
+		<button type="submit">Submit Leave</button>
+	</form>
+</div>
+</body>
+</html>

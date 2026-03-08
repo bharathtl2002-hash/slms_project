@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SLMS</title>
+	<link rel="stylesheet" href="{% }">
+	
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-image: url("https://images.unsplash.com/photo-1522071820081-009f0129c71c");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      color: white;
+      position: relative; /* IMPORTANT */
+    }
+
+    div {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px 40px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #ffdd57;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    a {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: #007bff;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 5px;
+      transition: 0.3s ease;
+    }
+
+    a:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+
+      width: 100%;
+      height: 60px;
+
+      background: black;
+      color: white;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+<div>
+	<h1>SLMS</h1>
+	<p>Staff Leave Management System</p>
+	<a href="{% url 'login' %}">Login</a>
+	<a href="{% url 'register' %}">Register</a>
+</div>
+<footer>
+	@copyright 2026 Dhee Coding Lab (DCL) | All Rights Reserved
+</footer>
+</body>
+</html>

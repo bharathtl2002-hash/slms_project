@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Manage staff</title>
+	<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, steelblue, midnightblue);
+    padding: 70px 110px;
+    color: white;
+}
+
+h2{
+    text-align: center;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 56px;
+}
+
+table{
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 14px;
+}
+
+th{
+    padding: 16px 22px;
+    text-align: left;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: whitesmoke;
+}
+
+tr{
+    background-color: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    transition: 0.25s ease;
+}
+
+tr:hover{
+    background-color: rgba(255,255,255,0.20);
+    transform: translateY(-2px) scale(1.005);
+}
+
+td{
+    padding: 16px 22px;
+    font-size: 15px;
+    color: white;
+}
+
+tr td:first-child{
+    border-top-left-radius: 16px;
+    border-bottom-left-radius: 16px;
+}
+
+tr td:last-child{
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+
+a{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    margin-right: 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(to right, cornflowerblue, dodgerblue);
+    transition: 0.25s ease;
+}
+
+a:last-child{
+    background: linear-gradient(to right, lightcoral, indianred);
+}
+
+a:hover{
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 14px black;
+}
+
+div{
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+div a{
+    padding: 14px 40px;
+    font-size: 15px;
+    background: linear-gradient(to right, lightskyblue, dodgerblue);
+}
+div:first-of-type a {
+    background: linear-gradient(to right, #22c55e, #16a34a);
+
+}
+
+</style>
+</head>
+<body>
+<h2>Manage Staff</h2>
+<div>
+    <a href="{% url 'add_staff' %}">Add Staff</a>
+</div>
+<table>
+	<tr>
+	<th>Username</th>
+	<th>Actions</th>
+	</tr>
+
+	{% for staff in staff_list %}
+	<tr>
+		<td>{{staff.username}}</td>
+		<td>
+			<a href="{% url 'edit_staff' staff.id %}">Edit</a>
+			<a href="{% url 'delete_staff' staff.id  %}" onclick="return confirm('Are you sure?')">Delete</a>
+		</td>
+	</tr>
+	{% endfor %}
+</table>
+
+<br>
+
+<div>
+<a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

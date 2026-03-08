@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Leave Status</title>
+	<style>
+		body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f1f5f9;
+    padding: 40px;
+}
+
+div {
+    background-color: white;
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 35px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #1f2937;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #1f2937;
+    color: white;
+    padding: 14px;
+    text-align: left;
+    font-size: 14px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+    color: #374151;
+}
+
+tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+td:last-child {
+    font-weight: 600;
+}
+
+td:last-child:contains("approved") {
+    color: green;
+}
+
+td:last-child:contains("rejected") {
+    color: red;
+}
+
+td:last-child:contains("pending") {
+    color: orange;
+}
+
+a {
+    margin-top: 25px;
+    display: inline-block;
+    color: #b45309;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #92400e;
+    text-decoration: underline;
+}
+
+
+	</style>
+</head>
+<body>
+<div>
+	<h2> Leave Application</h2>
+	<table>
+		<tr>
+			<th>Leave Type</th>
+			<th>Start Date</th>
+			<th>End Date</th>
+			<th>Reason</th>
+			<th>Status</th>
+		</tr>
+		{% for leave in leaves %}
+		<tr>
+			<td>{{leave.leave_type}}</td>
+			<td>{{leave.start_date}}</td>
+			<td>{{leave.end_date}}</td>
+			<td>{{leave.reason}}</td>
+			<td>{{leave.status}}</td>
+		</tr>
+		{% endfor %}
+	</table>
+	<a href="/staff_dashboard/">Back to Dashboard</a>
+</div>
+</body>
+</html>
